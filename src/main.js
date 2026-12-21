@@ -4,7 +4,8 @@ const $=id=>document.getElementById(id);
 const make=(tag,text='',klass='')=>{const e=document.createElement(tag);if(text)e.textContent=text;if(klass)e.className=klass;return e};
 const path=new URL(location.href);
 const isCafe=path.searchParams.get('demo')==='cafeteria';
-let menu,category,opener,historySheet=false,toastTimer;
+if(history.state?.menuSheet)history.replaceState(null,'');
+let menu,category,opener,historySheet=false,pendingClose=false,toastTimer;
 const sheet=$('sheet'),content=$('sheet-content');
 const status=text=>{$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2600)};
 async function copy(text,field){
@@ -41,7 +42,7 @@ function render(){
 }
 function beginSheet(title,trigger){
   opener=trigger;content.replaceChildren();
-  const close=make('button','×','close');close.setAttribute('aria-label','Fechar ficha');close.addEventListener('click',()=>sheet.close());content.append(close);
+  const close=make('button','×','close');close.setAttribute('aria-label','Fechar ficha');close.addEventListener('click',dismissSheet);content.append(close);
   const h=make('h2',title);h.id='sheet-title';content.append(h);
   history.pushState({menuSheet:true},'');historySheet=true;sheet.showModal();close.focus();
 }
@@ -71,9 +72,11 @@ function openProduct(p,trigger){
   q.addEventListener('change',update);variantSelect?.addEventListener('change',update);update();
 }
 function openContact(trigger){beginSheet('Atendimento',trigger);content.append(make('p',menu.business.service||'Consulte o estabelecimento.'));if(menu.business.hours)content.append(make('p',menu.business.hours));actionBlock(()=>generalMessage(menu.business))}
-sheet.addEventListener('close',()=>{if(historySheet){historySheet=false;history.back()}opener?.focus({preventScroll:true})});
-window.addEventListener('popstate',()=>{if(sheet.open){historySheet=false;sheet.close()}});
-sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close()});
+function dismissSheet(){if(pendingClose)return;if(historySheet){pendingClose=true;history.back()}else sheet.close()}
+sheet.addEventListener('close',()=>{pendingClose=false;opener?.focus({preventScroll:true})});
+sheet.addEventListener('cancel',e=>{e.preventDefault();dismissSheet()});
+window.addEventListener('popstate',()=>{if(sheet.open){historySheet=false;pendingClose=false;sheet.close()}});
+sheet.addEventListener('click',e=>{if(e.target===sheet)dismissSheet()});
 async function init(){
   const res=await fetch('./src/data/'+(isCafe?'demo-cafeteria':'mesa-da-rua')+'.json');if(!res.ok)throw Error('Catálogo indisponível.');
   menu=validateMenu(await res.json());setTheme(menu.theme);

@@ -14,3 +14,6 @@ dialog{width:min(100% - 24px,520px);max-height:90dvh;padding:0;border:0;border-r
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .product.text-only .product-info{padding:20px}.product.text-only{min-height:150px}.sheet-image{max-height:220px}@media(max-width:600px){.sheet-image{max-height:160px}.product.text-only{min-height:120px}}
+
+@media(max-width:600px){dialog{max-width:100%;width:100%}}
+@media(max-height:420px) and (min-width:601px){.brand-inner{padding:10px 0;align-items:center}.brand-header h1{font-size:2.6rem}.brand-header #tagline{margin-top:5px}.demo-strip{padding:4px 0}.tools-inner{flex-wrap:nowrap;padding:5px 0}.tools-inner nav{flex:1 1 auto;min-width:0}.search{flex:0 0 165px;min-width:0}.catalog{padding-top:12px}.section-head{margin-bottom:12px}.section-head h2{font-size:2.5rem}}
