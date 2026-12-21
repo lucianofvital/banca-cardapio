@@ -30,7 +30,7 @@ function render(){
   $('items').replaceChildren();$('empty').hidden=products.length!==0;
   [...$('categories').children].forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.category===category)));
   for(const [i,p] of products.entries()){
-    const card=make('article','','product');card.append(photo(p,'product-photo',i<3));
+    const card=make('article','','product'+(p.image?'':' text-only'));if(p.image)card.append(photo(p,'product-photo',i<3));
     const info=make('div','','product-info');
     if(p.featured)info.append(make('span','Destaque da casa','featured'));
     info.append(make('h3',p.name),make('p',p.description));
@@ -51,7 +51,7 @@ function actionBlock(messageProvider){
     wrap.append(make('p','Modo demonstração. Nenhuma mensagem será enviada.'));
     const field=make('textarea');field.readOnly=true;field.setAttribute('aria-label','Mensagem de demonstração');
     const refresh=()=>{field.value=messageProvider()};refresh();
-    const copyBtn=make('button','Copiar mensagem de teste','primary');copyBtn.addEventListener('click',()=>copy(field.value,field));wrap.append(field,copyBtn);content.append(wrap);return refresh;
+    const copyBtn=make('button','Copiar mensagem de teste','primary');copyBtn.addEventListener('click',async()=>{const ok=await copy(field.value,field);copyBtn.textContent=ok?'Mensagem copiada!':'Selecione e copie o texto';setTimeout(()=>copyBtn.textContent='Copiar mensagem de teste',2200)});wrap.append(field,copyBtn);content.append(wrap);return refresh;
   }
   const btn=make('button','Consultar pelo WhatsApp ↗','primary');btn.addEventListener('click',()=>{try{const url=whatsappUrl(b,menu.settings,messageProvider());if(url)window.open(url,'_blank','noopener,noreferrer')}catch(e){status(e.message)}});
   wrap.append(make('p','O estabelecimento confirmará disponibilidade e condições do pedido.'),btn);content.append(wrap);return ()=>{};
