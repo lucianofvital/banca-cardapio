@@ -1,0 +1,1 @@
+{"name":"banca-cardapio","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"node scripts/serve.mjs","test":"node --test tests/unit.test.mjs","validate":"node scripts/validate-menu.mjs","build":"npm run validate && node scripts/build.mjs","qr":"node scripts/generate-qr.mjs"},"devDependencies":{"qrcode":"1.5.4"}}

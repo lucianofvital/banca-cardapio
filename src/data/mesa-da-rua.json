@@ -1,0 +1,20 @@
+{
+  "business":{"name":"Mesa da Rua","slug":"mesa-da-rua","type":"Hamburgueria independente","tagline":"Pão tostado. Brasa acesa. Sabor de rua.","hours":"Ter–dom · 18h às 23h (demo)","service":"Retirada e atendimento por WhatsApp","whatsapp":null,"credit":"Feito por Luciano F. Vital · Banca Criativa"},
+  "theme":{"ink":"#211f1b","paper":"#f5efe3","surface":"#fffaf0","accent":"#ff7247","accentInk":"#211f1b","muted":"#655e54","line":"#d7cdbd","display":"condensed","radius":12},
+  "settings":{"demo":true,"search":true,"showOtherDemo":true,"initialCategory":"burgers"},
+  "categories":[{"id":"burgers","name":"Burgers","order":1,"intro":"Da chapa pra tua mesa."},{"id":"combos","name":"Combos","order":2,"intro":"O lanche completo."},{"id":"porcoes","name":"Porções","order":3,"intro":"Pra dividir, ou não."},{"id":"bebidas","name":"Bebidas","order":4,"intro":"Pra refrescar."},{"id":"sobremesas","name":"Sobremesas","order":5,"intro":"Pra fechar com doce."}],
+  "products":[
+    {"id":"smash","categoryId":"burgers","name":"Smash da Casa","description":"Smash bovino, cheddar, picles e molho da casa.","price":2490,"image":"images/smash.webp","alt":"Hambúrguer com queijo derretido","available":true,"featured":true,"ingredients":["Pão brioche","Smash bovino","Cheddar","Picles","Molho da casa"],"variants":[{"name":"Tradicional","extra":0},{"name":"Extra queijo","extra":400}]},
+    {"id":"bacon","categoryId":"burgers","name":"Duplo Bacon","description":"Dois smashs, cheddar e bacon crocante.","price":3490,"image":"images/bacon.webp","alt":"Hambúrguer duplo com bacon","available":true,"ingredients":["Brioche","Dois smashs","Cheddar","Bacon"]},
+    {"id":"brasa","categoryId":"burgers","name":"Brasa da Rua","description":"Carne na brasa, alface, tomate e maionese.","price":2890,"image":"images/brasa.webp","alt":"Hambúrguer com alface e tomate","available":true},
+    {"id":"veggie","categoryId":"burgers","name":"Da Horta","description":"Burger vegetal, salada fresca e molho especial.","price":2690,"image":"images/veggie.webp","alt":"Hambúrguer vegetal","available":true},
+    {"id":"combo-casa","categoryId":"combos","name":"Combo da Casa","description":"Smash da Casa, fritas e refrigerante.","price":3690,"image":"images/combo-casa.webp","alt":"Hambúrguer, batatas fritas e bebida","available":true},
+    {"id":"combo-duplo","categoryId":"combos","name":"Combo Duplo","description":"Duplo Bacon, fritas e refrigerante.","price":4690,"image":"images/combo-duplo.webp","alt":"Hambúrguer duplo, batatas e bebida","available":true},
+    {"id":"fritas","categoryId":"porcoes","name":"Fritas da Rua","description":"Batatas douradas e sal da casa.","price":1590,"image":"images/fritas.webp","alt":"Porção de batatas fritas","available":true},
+    {"id":"cebolas","categoryId":"porcoes","name":"Anéis de Cebola","description":"Cebolas empanadas e molho cremoso.","price":1990,"image":"images/cebolas.webp","alt":"Anéis de cebola crocantes","available":true},
+    {"id":"cola","categoryId":"bebidas","name":"Refrigerante","description":"Copo gelado, 350 ml.","price":690,"image":"images/cola.webp","alt":"Copo de refrigerante com gelo","available":true},
+    {"id":"suco","categoryId":"bebidas","name":"Suco de Laranja","description":"Suco natural, 300 ml.","price":990,"image":"images/suco.webp","alt":"Suco de laranja no copo","available":true},
+    {"id":"brownie","categoryId":"sobremesas","name":"Brownie","description":"Chocolate intenso e casquinha crocante.","price":1290,"image":"images/brownie.webp","alt":"Brownie de chocolate","available":true},
+    {"id":"sundae","categoryId":"sobremesas","name":"Sundae da Casa","description":"Sorvete de baunilha com calda.","price":1190,"image":"images/sundae.webp","alt":"Sorvete de baunilha com calda","available":false}
+  ]
+}
