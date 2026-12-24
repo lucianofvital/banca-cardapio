@@ -1,4 +1,4 @@
-# Verificação do MVP
+# Verificação do MVP · histórico v1
 
 Data: 21/12/2026
 
@@ -18,3 +18,12 @@ Data: 21/12/2026
 - PDF A6 de 105 × 148 mm gerado e renderizado a 300 dpi. QR 1200 × 1200 px, margem de quatro módulos e correção M. Libzbar decodificou o PNG do QR e o PNG renderizado do PDF, ambos exatamente para https://lucianofvital.github.io/banca-cardapio/. Não foi realizado teste físico com câmera ou impressão.
 - Viewports emuladas pelo harness tests/responsive.html no Chrome: 360×640, 390×844, 768×1024, 1440×900 e 667×375. Largura do conteúdo igual à largura útil (345, 375, 753, 1425 e 652 px, respectivamente; diferença de 15 px pela barra de rolagem). Os quatro CTAs iniciais mediram 44 px de altura. Ficha em 360 px com valor e variação corretos. Escape fechou a ficha. Identificamos necessidade de compactar a primeira dobra em tela baixa. Não são testes em dispositivos físicos, medição de performance móvel ou auditoria WCAG completa.
 - Comparação dos módulos do SVG renderizado com o PNG: todos os 41×41 centros (incluindo margem) coincidiram.
+
+## Premium 2.0 · 23/12/2026 · pré-publicação
+
+- `npm test`: sete grupos de testes bem-sucedidos (21 produtos, arquivos WebP distintos, regras de quantidade e extras, obrigatórios de combo, capacidade de caixa, data/recheios do bolo, carrinho, mensagem e isolamento dos modos).
+- `npm run build`: valida os dois JSONs e gera dist estático.
+- Chromium/Playwright local em 360×640, 390×844, 768×1024, 1440×900, 390×480, nas duas marcas. Sem novos erros JS; largura sem overflow. Rolagem nativa, gesto sobre barra fixa, final e modais; busca/categoria, preços, seleção, persistência, mesa via URL, delivery sem taxa configurada, revisão e Escape. Combo com trocas e adicional, mensagem copiada e comparada ao clipboard. Bolo por seis etapas, limite de recheios, data futura, carrinho, edição e remoção.
+- Simulação de falha de imagem (fallback com texto) e JSON (estado de erro e nova tentativa).
+- Integração local Banca: todas as larguras anteriores; ambos os iframes interativos no desktop; ambos os modais com retorno ao ponto/foco, falha simulada com link alternativo, fallback sem JS. As navegações externas foram interceptadas pelos arquivos reais do candidato local, mantendo as URLs externas e o protocolo de prontidão. Ainda não são testes da versão premium em produção.
+- Sem envio de mensagens, sem alterações de DNS/Pages. Não é auditoria WCAG integral, benchmark de desempenho ou teste físico. Validar aparelhos reais e URLs após publicação autorizada.

@@ -1,7 +1,402 @@
 {
- "business":{"name":"Quintal Café","slug":"quintal-cafe","type":"Cafeteria de bairro","tagline":"Uma pausa no meio do dia.","hours":"Seg–sáb · 8h às 17h (demo)","service":"Consumo no local e retirada","whatsapp":null,"credit":"Feito por Luciano F. Vital · Banca Criativa"},
- "theme":{"ink":"#243b30","paper":"#f6f1df","surface":"#fffaf0","accent":"#f2c36d","accentInk":"#243b30","muted":"#575a4c","line":"#c9c7b1","display":"serif","radius":5},
- "settings":{"demo":true,"search":true,"showOtherDemo":true,"initialCategory":"cafes"},
- "categories":[{"id":"cafes","name":"Cafés","order":1,"intro":"Feitos com calma."},{"id":"comidas","name":"Comidas","order":2,"intro":"Pra acompanhar."},{"id":"doces","name":"Doces","order":3,"intro":"Um carinho."}],
- "products":[{"id":"espresso","categoryId":"cafes","name":"Espresso","description":"Café intenso e aromático.","price":650,"available":true},{"id":"coado","categoryId":"cafes","name":"Café Coado","description":"Café filtrado na hora.","price":850,"available":true},{"id":"pao","categoryId":"comidas","name":"Pão na chapa","description":"Pão tostado com manteiga.","price":790,"available":true},{"id":"tostado","categoryId":"comidas","name":"Tostado de Queijo","description":"Queijo derretido no pão artesanal.","price":1790,"available":true},{"id":"bolo","categoryId":"doces","name":"Brownie","description":"Brownie de chocolate.","price":1290,"image":"images/brownie.webp","alt":"Brownie de chocolate","available":true},{"id":"fatia","categoryId":"doces","name":"Bolo de Laranja","description":"Fatia de bolo caseiro.","price":950,"available":false}]
+  "business": {
+    "name": "Fatia & Afeto",
+    "slug": "fatia-e-afeto",
+    "type": "Doceria artesanal",
+    "tagline": "Um carinho em cada fatia.",
+    "hours": "Ter–sáb · 10h às 18h (ilustrativo)",
+    "service": "Pronta entrega e encomendas sob consulta",
+    "whatsapp": null,
+    "credit": "Feito por Luciano F. Vital · Banca Criativa",
+    "hero": "images/fatia-chocolate.webp",
+    "mark": "Fatia & Afeto",
+    "headline": "Doce é estar perto.",
+    "subtitle": "Escolhe um carinho pra hoje ou monta tua encomenda especial.",
+    "heroAction": "Montar minha caixa",
+    "heroProduct": "caixa"
+  },
+  "theme": {
+    "ink": "#432820",
+    "paper": "#FCF1E9",
+    "surface": "#FFF9F4",
+    "accent": "#9B3A50",
+    "accentInk": "#FFFFFF",
+    "muted": "#776158",
+    "line": "#E3CDC0",
+    "display": "serif",
+    "radius": 17,
+    "brand": "atelier",
+    "heroBg": "#E9C8BA",
+    "heroText": "#432820",
+    "logo": "images/fatia-logo.svg"
+  },
+  "settings": {
+    "demo": true,
+    "search": true,
+    "showOtherDemo": true,
+    "initialCategory": "all",
+    "modes": [
+      "table",
+      "pickup",
+      "delivery"
+    ],
+    "deliveryFee": null
+  },
+  "categories": [
+    {
+      "id": "potes",
+      "name": "Bolos de pote",
+      "order": 1,
+      "intro": "Camadas de carinho."
+    },
+    {
+      "id": "fatias",
+      "name": "Fatias",
+      "order": 2,
+      "intro": "Um pedaço de felicidade."
+    },
+    {
+      "id": "brownies",
+      "name": "Brownies",
+      "order": 3,
+      "intro": "Chocolate de verdade."
+    },
+    {
+      "id": "brigadeiros",
+      "name": "Brigadeiros",
+      "order": 4,
+      "intro": "Clássicos artesanais."
+    },
+    {
+      "id": "cookies",
+      "name": "Cookies",
+      "order": 5,
+      "intro": "Casca dourada e miolo macio."
+    },
+    {
+      "id": "caixas",
+      "name": "Caixas de doces",
+      "order": 6,
+      "intro": "Escolhe teus sabores."
+    },
+    {
+      "id": "bolos",
+      "name": "Bolos por encomenda",
+      "order": 7,
+      "intro": "Celebra do teu jeito."
+    }
+  ],
+  "products": [
+    {
+      "id": "pote-chocolate",
+      "categoryId": "potes",
+      "name": "Pote de Brigadeiro",
+      "description": "Massa de chocolate e camadas de brigadeiro.",
+      "price": 1450,
+      "image": "images/pote-chocolate.webp",
+      "alt": "Pote de Brigadeiro",
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "Massa de chocolate",
+        "Brigadeiro",
+        "Granulado"
+      ],
+      "allergens": "Contém leite, ovos e trigo."
+    },
+    {
+      "id": "pote-morango",
+      "categoryId": "potes",
+      "name": "Pote de Ninho & Morango",
+      "description": "Massa branca, creme de leite em pó e morango.",
+      "price": 1650,
+      "image": "images/pote-morango.webp",
+      "alt": "Pote de Ninho & Morango",
+      "available": true,
+      "ingredients": [
+        "Massa branca",
+        "Creme de leite em pó",
+        "Morango"
+      ],
+      "allergens": "Contém leite, ovos e trigo."
+    },
+    {
+      "id": "fatia-chocolate",
+      "categoryId": "fatias",
+      "name": "Fatia de Chocolate",
+      "description": "Massa úmida, ganache e brigadeiro.",
+      "price": 1890,
+      "image": "images/fatia-chocolate.webp",
+      "alt": "Fatia de Chocolate",
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "Chocolate",
+        "Massa de cacau",
+        "Ganache"
+      ],
+      "allergens": "Contém leite, ovos e trigo."
+    },
+    {
+      "id": "fatia-cenoura",
+      "categoryId": "fatias",
+      "name": "Fatia de Cenoura",
+      "description": "Bolo caseiro de cenoura com calda de chocolate.",
+      "price": 1390,
+      "image": "images/fatia-cenoura.webp",
+      "alt": "Fatia de Cenoura",
+      "available": true,
+      "ingredients": [
+        "Cenoura",
+        "Chocolate",
+        "Massa caseira"
+      ],
+      "allergens": "Contém leite, ovos e trigo."
+    },
+    {
+      "id": "brownie-intenso",
+      "categoryId": "brownies",
+      "name": "Brownie Intenso",
+      "description": "Chocolate e casquinha fininha.",
+      "price": 1250,
+      "image": "images/brownie-intenso.webp",
+      "alt": "Brownie Intenso",
+      "available": true,
+      "ingredients": [
+        "Chocolate",
+        "Manteiga",
+        "Ovos",
+        "Trigo"
+      ],
+      "allergens": "Contém leite, ovos e trigo."
+    },
+    {
+      "id": "brigadeiro",
+      "categoryId": "brigadeiros",
+      "name": "Quarteto de Brigadeiros",
+      "description": "Quatro brigadeiros de enrolar, com chocolate.",
+      "price": 1600,
+      "image": "images/brigadeiro.webp",
+      "alt": "Quarteto de Brigadeiros",
+      "available": true,
+      "ingredients": [
+        "Leite condensado",
+        "Chocolate",
+        "Granulado"
+      ],
+      "allergens": "Contém leite."
+    },
+    {
+      "id": "cookie",
+      "categoryId": "cookies",
+      "name": "Cookie com Chocolate",
+      "description": "Massa amanteigada e pedaços generosos de chocolate.",
+      "price": 1150,
+      "image": "images/cookie.webp",
+      "alt": "Cookie com Chocolate",
+      "available": false,
+      "ingredients": [
+        "Farinha de trigo",
+        "Manteiga",
+        "Chocolate"
+      ],
+      "allergens": "Contém leite, ovos e trigo."
+    },
+    {
+      "id": "caixa",
+      "categoryId": "caixas",
+      "name": "Caixa de Afeto",
+      "description": "Monta a caixa com os sabores que quiser e uma mensagem de presente.",
+      "price": 2400,
+      "image": "images/caixa.webp",
+      "alt": "Caixa de Afeto",
+      "available": true,
+      "kind": "box",
+      "featured": true,
+      "box": {
+        "sizes": [
+          {
+            "id": "6",
+            "name": "6 doces",
+            "extra": 0,
+            "slots": 6
+          },
+          {
+            "id": "12",
+            "name": "12 doces",
+            "extra": 2200,
+            "slots": 12
+          },
+          {
+            "id": "18",
+            "name": "18 doces",
+            "extra": 4300,
+            "slots": 18
+          }
+        ],
+        "flavors": [
+          {
+            "id": "choco",
+            "name": "Brigadeiro clássico",
+            "extra": 0,
+            "color": "#6F3B2D"
+          },
+          {
+            "id": "ninho",
+            "name": "Leite em pó",
+            "extra": 0,
+            "color": "#F3E0BC"
+          },
+          {
+            "id": "beijinho",
+            "name": "Beijinho",
+            "extra": 0,
+            "color": "#FFF3D8"
+          },
+          {
+            "id": "morango",
+            "name": "Morango",
+            "extra": 100,
+            "color": "#E8A0A8"
+          },
+          {
+            "id": "pistache",
+            "name": "Pistache",
+            "extra": 200,
+            "color": "#AABE88"
+          }
+        ]
+      }
+    },
+    {
+      "id": "bolo",
+      "categoryId": "bolos",
+      "name": "Bolo de Celebração",
+      "description": "Escolhe massa, recheios e acabamento. Data e valor final precisam ser confirmados.",
+      "price": 8900,
+      "image": "images/bolo.webp",
+      "alt": "Bolo de Celebração",
+      "available": true,
+      "kind": "cake",
+      "madeToOrder": true,
+      "featured": true,
+      "groups": [
+        {
+          "id": "tamanho",
+          "name": "Quantas porções?",
+          "options": [
+            {
+              "id": "mini",
+              "name": "Mini · 6 porções",
+              "extra": 0
+            },
+            {
+              "id": "medio",
+              "name": "Médio · 12 porções",
+              "extra": 5500
+            },
+            {
+              "id": "grande",
+              "name": "Grande · 24 porções",
+              "extra": 11500
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "massa",
+          "name": "Escolhe a massa",
+          "options": [
+            {
+              "id": "baunilha",
+              "name": "Baunilha",
+              "extra": 0
+            },
+            {
+              "id": "chocolate",
+              "name": "Chocolate",
+              "extra": 0
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "recheio",
+          "name": "Escolhe até dois recheios",
+          "options": [
+            {
+              "id": "brigadeiro",
+              "name": "Brigadeiro",
+              "extra": 0
+            },
+            {
+              "id": "ninho",
+              "name": "Leite em pó",
+              "extra": 0
+            },
+            {
+              "id": "doce-leite",
+              "name": "Doce de leite",
+              "extra": 0
+            },
+            {
+              "id": "morango",
+              "name": "Geleia de morango",
+              "extra": 1000
+            }
+          ],
+          "min": 1,
+          "max": 2
+        },
+        {
+          "id": "cobertura",
+          "name": "Cobertura",
+          "options": [
+            {
+              "id": "chantilly",
+              "name": "Chantilly",
+              "extra": 0
+            },
+            {
+              "id": "ganache",
+              "name": "Ganache",
+              "extra": 1500
+            },
+            {
+              "id": "buttercream",
+              "name": "Buttercream",
+              "extra": 2000
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "decoracao",
+          "name": "Decoração e adicionais",
+          "options": [
+            {
+              "id": "flores",
+              "name": "Flores de açúcar",
+              "extra": 1800
+            },
+            {
+              "id": "topper",
+              "name": "Topo personalizado",
+              "extra": 1500
+            },
+            {
+              "id": "frutas",
+              "name": "Frutas frescas",
+              "extra": 2200
+            }
+          ],
+          "min": 0,
+          "max": 3
+        }
+      ]
+    }
+  ]
 }

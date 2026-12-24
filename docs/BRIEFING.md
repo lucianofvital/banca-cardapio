@@ -1,4 +1,4 @@
-# BANCA CARDÁPIO — Briefing de produção para Codex
+# BANCA CARDÁPIO — Briefing de produção para Codex · histórico v1
 
 **Produto:** Cardápio Digital Interativo + QR Code\
 **Estúdio:** Banca Criativa · Luciano F. Vital · Recife/PE\

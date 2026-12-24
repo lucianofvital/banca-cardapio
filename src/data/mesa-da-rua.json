@@ -1,20 +1,784 @@
 {
-  "business":{"name":"Mesa da Rua","slug":"mesa-da-rua","type":"Hamburgueria independente","tagline":"Pão tostado. Brasa acesa. Sabor de rua.","hours":"Ter–dom · 18h às 23h (demo)","service":"Retirada e atendimento por WhatsApp","whatsapp":null,"credit":"Feito por Luciano F. Vital · Banca Criativa"},
-  "theme":{"ink":"#211f1b","paper":"#f5efe3","surface":"#fffaf0","accent":"#ff7247","accentInk":"#211f1b","muted":"#655e54","line":"#d7cdbd","display":"condensed","radius":12},
-  "settings":{"demo":true,"search":true,"showOtherDemo":true,"initialCategory":"burgers"},
-  "categories":[{"id":"burgers","name":"Burgers","order":1,"intro":"Da chapa pra tua mesa."},{"id":"combos","name":"Combos","order":2,"intro":"O lanche completo."},{"id":"porcoes","name":"Porções","order":3,"intro":"Pra dividir, ou não."},{"id":"bebidas","name":"Bebidas","order":4,"intro":"Pra refrescar."},{"id":"sobremesas","name":"Sobremesas","order":5,"intro":"Pra fechar com doce."}],
-  "products":[
-    {"id":"smash","categoryId":"burgers","name":"Smash da Casa","description":"Smash bovino, cheddar, picles e molho da casa.","price":2490,"image":"images/smash.webp","alt":"Hambúrguer com queijo derretido","available":true,"featured":true,"ingredients":["Pão brioche","Smash bovino","Cheddar","Picles","Molho da casa"],"variants":[{"name":"Tradicional","extra":0},{"name":"Extra queijo","extra":400}]},
-    {"id":"bacon","categoryId":"burgers","name":"Duplo Bacon","description":"Dois smashs, cheddar e bacon crocante.","price":3490,"image":"images/bacon.webp","alt":"Hambúrguer duplo com bacon","available":true,"ingredients":["Brioche","Dois smashs","Cheddar","Bacon"]},
-    {"id":"brasa","categoryId":"burgers","name":"Brasa da Rua","description":"Carne na brasa, alface, tomate e maionese.","price":2890,"image":"images/brasa.webp","alt":"Hambúrguer com alface e tomate","available":true},
-    {"id":"veggie","categoryId":"burgers","name":"Da Horta","description":"Burger vegetal, salada fresca e molho especial.","price":2690,"image":"images/veggie.webp","alt":"Hambúrguer vegetal","available":true},
-    {"id":"combo-casa","categoryId":"combos","name":"Combo da Casa","description":"Smash da Casa, fritas e refrigerante.","price":3690,"image":"images/combo-casa.webp","alt":"Hambúrguer, batatas fritas e bebida","available":true},
-    {"id":"combo-duplo","categoryId":"combos","name":"Combo Duplo","description":"Duplo Bacon, fritas e refrigerante.","price":4690,"image":"images/combo-duplo.webp","alt":"Hambúrguer duplo, batatas e bebida","available":true},
-    {"id":"fritas","categoryId":"porcoes","name":"Fritas da Rua","description":"Batatas douradas e sal da casa.","price":1590,"image":"images/fritas.webp","alt":"Porção de batatas fritas","available":true},
-    {"id":"cebolas","categoryId":"porcoes","name":"Anéis de Cebola","description":"Cebolas empanadas e molho cremoso.","price":1990,"image":"images/cebolas.webp","alt":"Anéis de cebola crocantes","available":true},
-    {"id":"cola","categoryId":"bebidas","name":"Refrigerante","description":"Copo gelado, 350 ml.","price":690,"image":"images/cola.webp","alt":"Copo de refrigerante com gelo","available":true},
-    {"id":"suco","categoryId":"bebidas","name":"Suco de Laranja","description":"Suco natural, 300 ml.","price":990,"image":"images/suco.webp","alt":"Suco de laranja no copo","available":true},
-    {"id":"brownie","categoryId":"sobremesas","name":"Brownie","description":"Chocolate intenso e casquinha crocante.","price":1290,"image":"images/brownie.webp","alt":"Brownie de chocolate","available":true},
-    {"id":"sundae","categoryId":"sobremesas","name":"Sundae da Casa","description":"Sorvete de baunilha com calda.","price":1190,"image":"images/sundae.webp","alt":"Sorvete de baunilha com calda","available":false}
+  "business": {
+    "name": "Chapa de Bairro",
+    "slug": "chapa-de-bairro",
+    "type": "Hamburgueria",
+    "tagline": "Da chapa, sem cerimônia.",
+    "hours": "Ter–dom · 18h às 23h (ilustrativo)",
+    "service": "Na mesa, no balcão ou em casa",
+    "whatsapp": null,
+    "credit": "Feito por Luciano F. Vital · Banca Criativa",
+    "hero": "images/smash.webp",
+    "mark": "CHAPA / DE BAIRRO",
+    "headline": "Fome de quê?",
+    "subtitle": "Smash na chapa, queijo derretido e o combo do teu jeito.",
+    "heroAction": "Montar meu burger",
+    "heroProduct": "smash"
+  },
+  "theme": {
+    "ink": "#21201B",
+    "paper": "#F7F1DF",
+    "surface": "#FFFBF1",
+    "accent": "#FFD344",
+    "accentInk": "#21201B",
+    "muted": "#655E50",
+    "line": "#D9CCAF",
+    "display": "condensed",
+    "radius": 5,
+    "brand": "street",
+    "heroBg": "#21201B",
+    "heroText": "#F7F1DF",
+    "logo": "images/chapa-logo.svg"
+  },
+  "settings": {
+    "demo": true,
+    "search": true,
+    "showOtherDemo": true,
+    "initialCategory": "all",
+    "modes": [
+      "table",
+      "pickup",
+      "delivery"
+    ],
+    "deliveryFee": null
+  },
+  "categories": [
+    {
+      "id": "smash",
+      "name": "Smash",
+      "order": 1,
+      "intro": "Casquinha dourada, carne suculenta."
+    },
+    {
+      "id": "artesanais",
+      "name": "Artesanais",
+      "order": 2,
+      "intro": "Feitos com calma na brasa."
+    },
+    {
+      "id": "combos",
+      "name": "Combos",
+      "order": 3,
+      "intro": "Tudo que acompanha teu lanche."
+    },
+    {
+      "id": "porcoes",
+      "name": "Porções",
+      "order": 4,
+      "intro": "Pra dividir, ou não."
+    },
+    {
+      "id": "bebidas",
+      "name": "Bebidas",
+      "order": 5,
+      "intro": "Pra refrescar."
+    },
+    {
+      "id": "sobremesas",
+      "name": "Sobremesas",
+      "order": 6,
+      "intro": "Fecha com doce."
+    }
+  ],
+  "products": [
+    {
+      "id": "smash",
+      "categoryId": "smash",
+      "name": "Smash da Casa",
+      "description": "Smash bovino, cheddar, picles, cebola e molho da casa.",
+      "price": 2490,
+      "image": "images/smash.webp",
+      "alt": "Hambúrguer com queijo derretido",
+      "available": true,
+      "featured": true,
+      "ingredients": [
+        "Pão brioche",
+        "Smash bovino",
+        "Cheddar",
+        "Picles",
+        "Molho da casa",
+        "Cebola"
+      ],
+      "kind": "burger",
+      "groups": [
+        {
+          "id": "carne",
+          "name": "Tamanho do burger",
+          "options": [
+            {
+              "id": "simples",
+              "name": "Uma carne",
+              "extra": 0,
+              "layers": 1
+            },
+            {
+              "id": "duplo",
+              "name": "Duas carnes",
+              "extra": 800,
+              "layers": 2
+            },
+            {
+              "id": "triplo",
+              "name": "Três carnes",
+              "extra": 1500,
+              "layers": 3
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "extras",
+          "name": "Adicionais",
+          "options": [
+            {
+              "id": "queijo",
+              "name": "Cheddar extra",
+              "extra": 300
+            },
+            {
+              "id": "bacon",
+              "name": "Bacon crocante",
+              "extra": 500
+            },
+            {
+              "id": "molho",
+              "name": "Molho da casa",
+              "extra": 200
+            }
+          ],
+          "min": 0,
+          "max": 3
+        },
+        {
+          "id": "remover",
+          "name": "Sem algum ingrediente?",
+          "options": [
+            {
+              "id": "picles",
+              "name": "Sem picles",
+              "extra": 0
+            },
+            {
+              "id": "cebola",
+              "name": "Sem cebola",
+              "extra": 0
+            },
+            {
+              "id": "molho",
+              "name": "Sem molho",
+              "extra": 0
+            }
+          ],
+          "min": 0,
+          "max": 3
+        },
+        {
+          "id": "acompanhamento",
+          "name": "Acompanhamento",
+          "options": [
+            {
+              "id": "sem",
+              "name": "Sem acompanhamento",
+              "extra": 0
+            },
+            {
+              "id": "fritas",
+              "name": "Fritas",
+              "extra": 1000
+            },
+            {
+              "id": "cebola",
+              "name": "Anéis de cebola",
+              "extra": 1200
+            }
+          ],
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "allergens": "Contém trigo e leite. Consulte a casa sobre outros ingredientes e contaminação cruzada."
+    },
+    {
+      "id": "bacon",
+      "categoryId": "smash",
+      "name": "Duplo Bacon",
+      "description": "Dois smashs, cheddar e bacon crocante.",
+      "price": 3490,
+      "image": "images/bacon.webp",
+      "alt": "Hambúrguer duplo com bacon",
+      "available": true,
+      "ingredients": [
+        "Pão brioche",
+        "Dois smashs bovinos",
+        "Cheddar",
+        "Bacon"
+      ],
+      "kind": "burger",
+      "groups": [
+        {
+          "id": "carne",
+          "name": "Tamanho",
+          "options": [
+            {
+              "id": "original",
+              "name": "Original",
+              "extra": 0,
+              "layers": 2
+            },
+            {
+              "id": "extra",
+              "name": "Carne extra",
+              "extra": 800,
+              "layers": 3
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "extras",
+          "name": "Adicionais",
+          "options": [
+            {
+              "id": "queijo",
+              "name": "Cheddar extra",
+              "extra": 300
+            },
+            {
+              "id": "bacon",
+              "name": "Bacon crocante",
+              "extra": 500
+            },
+            {
+              "id": "molho",
+              "name": "Molho da casa",
+              "extra": 200
+            }
+          ],
+          "min": 0,
+          "max": 3
+        },
+        {
+          "id": "remover",
+          "name": "Sem algum ingrediente?",
+          "options": [
+            {
+              "id": "bacon",
+              "name": "Sem bacon",
+              "extra": 0
+            },
+            {
+              "id": "queijo",
+              "name": "Sem cheddar",
+              "extra": 0
+            }
+          ],
+          "min": 0,
+          "max": 2
+        },
+        {
+          "id": "acompanhamento",
+          "name": "Acompanhamento",
+          "options": [
+            {
+              "id": "sem",
+              "name": "Sem acompanhamento",
+              "extra": 0
+            },
+            {
+              "id": "fritas",
+              "name": "Fritas",
+              "extra": 1000
+            },
+            {
+              "id": "cebola",
+              "name": "Anéis de cebola",
+              "extra": 1200
+            }
+          ],
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "featured": true,
+      "allergens": "Contém trigo e leite. Consulte a casa sobre outros ingredientes e contaminação cruzada."
+    },
+    {
+      "id": "brasa",
+      "categoryId": "artesanais",
+      "name": "Brasa da Rua",
+      "description": "Carne na brasa, alface, tomate e maionese.",
+      "price": 2890,
+      "image": "images/brasa.webp",
+      "alt": "Hambúrguer com alface e tomate",
+      "available": true,
+      "kind": "burger",
+      "groups": [
+        {
+          "id": "carne",
+          "name": "Tamanho",
+          "options": [
+            {
+              "id": "original",
+              "name": "Original",
+              "extra": 0,
+              "layers": 1
+            },
+            {
+              "id": "extra",
+              "name": "Carne extra",
+              "extra": 800,
+              "layers": 2
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "extras",
+          "name": "Adicionais",
+          "options": [
+            {
+              "id": "queijo",
+              "name": "Cheddar extra",
+              "extra": 300
+            },
+            {
+              "id": "bacon",
+              "name": "Bacon crocante",
+              "extra": 500
+            },
+            {
+              "id": "molho",
+              "name": "Molho da casa",
+              "extra": 200
+            }
+          ],
+          "min": 0,
+          "max": 3
+        },
+        {
+          "id": "remover",
+          "name": "Sem algum ingrediente?",
+          "options": [
+            {
+              "id": "alface",
+              "name": "Sem alface",
+              "extra": 0
+            },
+            {
+              "id": "tomate",
+              "name": "Sem tomate",
+              "extra": 0
+            },
+            {
+              "id": "maionese",
+              "name": "Sem maionese",
+              "extra": 0
+            }
+          ],
+          "min": 0,
+          "max": 3
+        },
+        {
+          "id": "acompanhamento",
+          "name": "Acompanhamento",
+          "options": [
+            {
+              "id": "sem",
+              "name": "Sem acompanhamento",
+              "extra": 0
+            },
+            {
+              "id": "fritas",
+              "name": "Fritas",
+              "extra": 1000
+            },
+            {
+              "id": "cebola",
+              "name": "Anéis de cebola",
+              "extra": 1200
+            }
+          ],
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "featured": false,
+      "ingredients": [
+        "Pão",
+        "Carne bovina",
+        "Alface",
+        "Tomate",
+        "Maionese"
+      ]
+    },
+    {
+      "id": "veggie",
+      "categoryId": "artesanais",
+      "name": "Da Horta",
+      "description": "Burger vegetal, salada fresca e molho especial.",
+      "price": 2690,
+      "image": "images/veggie.webp",
+      "alt": "Hambúrguer vegetal",
+      "available": true,
+      "kind": "burger",
+      "groups": [
+        {
+          "id": "carne",
+          "name": "Tamanho",
+          "options": [
+            {
+              "id": "original",
+              "name": "Original",
+              "extra": 0,
+              "layers": 1
+            },
+            {
+              "id": "extra",
+              "name": "Burger vegetal extra",
+              "extra": 800,
+              "layers": 2
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "extras",
+          "name": "Adicionais",
+          "options": [
+            {
+              "id": "queijo",
+              "name": "Cheddar extra",
+              "extra": 300
+            },
+            {
+              "id": "molho",
+              "name": "Molho da casa",
+              "extra": 200
+            }
+          ],
+          "min": 0,
+          "max": 2
+        },
+        {
+          "id": "remover",
+          "name": "Sem algum ingrediente?",
+          "options": [
+            {
+              "id": "alface",
+              "name": "Sem alface",
+              "extra": 0
+            },
+            {
+              "id": "molho",
+              "name": "Sem molho",
+              "extra": 0
+            }
+          ],
+          "min": 0,
+          "max": 2
+        },
+        {
+          "id": "acompanhamento",
+          "name": "Acompanhamento",
+          "options": [
+            {
+              "id": "sem",
+              "name": "Sem acompanhamento",
+              "extra": 0
+            },
+            {
+              "id": "fritas",
+              "name": "Fritas",
+              "extra": 1000
+            },
+            {
+              "id": "cebola",
+              "name": "Anéis de cebola",
+              "extra": 1200
+            }
+          ],
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "featured": false,
+      "ingredients": [
+        "Pão",
+        "Burger vegetal",
+        "Alface",
+        "Molho"
+      ]
+    },
+    {
+      "id": "combo-casa",
+      "categoryId": "combos",
+      "name": "Combo da Casa",
+      "description": "Escolhe o burger, acompanhamento e bebida. Trocas e extras sinalizados.",
+      "price": 3690,
+      "image": "images/combo-casa.webp",
+      "alt": "Hambúrguer, batatas fritas e bebida",
+      "available": true,
+      "kind": "combo",
+      "featured": true,
+      "groups": [
+        {
+          "id": "burger",
+          "name": "Escolhe o burger",
+          "options": [
+            {
+              "id": "smash",
+              "name": "Smash da Casa",
+              "extra": 0
+            },
+            {
+              "id": "bacon",
+              "name": "Duplo Bacon",
+              "extra": 800
+            },
+            {
+              "id": "brasa",
+              "name": "Brasa da Rua",
+              "extra": 400
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lado",
+          "name": "Acompanhamento incluído",
+          "options": [
+            {
+              "id": "frita",
+              "name": "Fritas clássicas",
+              "extra": 0
+            },
+            {
+              "id": "aneis",
+              "name": "Anéis de cebola",
+              "extra": 400
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bebida",
+          "name": "Bebida incluída",
+          "options": [
+            {
+              "id": "cola",
+              "name": "Refrigerante 350 ml",
+              "extra": 0
+            },
+            {
+              "id": "suco",
+              "name": "Suco de laranja",
+              "extra": 300
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "extras",
+          "name": "Adicionais",
+          "options": [
+            {
+              "id": "queijo",
+              "name": "Cheddar extra",
+              "extra": 300
+            },
+            {
+              "id": "bacon",
+              "name": "Bacon crocante",
+              "extra": 500
+            },
+            {
+              "id": "molho",
+              "name": "Molho da casa",
+              "extra": 200
+            }
+          ],
+          "min": 0,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "id": "combo-duplo",
+      "categoryId": "combos",
+      "name": "Combo Duplo",
+      "description": "Escolhe o burger, acompanhamento e bebida. Trocas e extras sinalizados.",
+      "price": 4690,
+      "image": "images/combo-duplo.webp",
+      "alt": "Hambúrguer duplo, batatas e bebida",
+      "available": true,
+      "kind": "combo",
+      "featured": false,
+      "groups": [
+        {
+          "id": "burger",
+          "name": "Escolhe o burger",
+          "options": [
+            {
+              "id": "bacon",
+              "name": "Duplo Bacon",
+              "extra": 0
+            },
+            {
+              "id": "brasa",
+              "name": "Brasa da Rua duplo",
+              "extra": 0
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "lado",
+          "name": "Acompanhamento incluído",
+          "options": [
+            {
+              "id": "frita",
+              "name": "Fritas clássicas",
+              "extra": 0
+            },
+            {
+              "id": "aneis",
+              "name": "Anéis de cebola",
+              "extra": 400
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "bebida",
+          "name": "Bebida incluída",
+          "options": [
+            {
+              "id": "cola",
+              "name": "Refrigerante 350 ml",
+              "extra": 0
+            },
+            {
+              "id": "suco",
+              "name": "Suco de laranja",
+              "extra": 300
+            }
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "extras",
+          "name": "Adicionais",
+          "options": [
+            {
+              "id": "queijo",
+              "name": "Cheddar extra",
+              "extra": 300
+            },
+            {
+              "id": "bacon",
+              "name": "Bacon crocante",
+              "extra": 500
+            },
+            {
+              "id": "molho",
+              "name": "Molho da casa",
+              "extra": 200
+            }
+          ],
+          "min": 0,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "id": "fritas",
+      "categoryId": "porcoes",
+      "name": "Fritas da Rua",
+      "description": "Batatas douradas e sal da casa.",
+      "price": 1590,
+      "image": "images/fritas.webp",
+      "alt": "Porção de batatas fritas",
+      "available": true
+    },
+    {
+      "id": "cebolas",
+      "categoryId": "porcoes",
+      "name": "Anéis de Cebola",
+      "description": "Cebolas empanadas e molho cremoso.",
+      "price": 1990,
+      "image": "images/cebolas.webp",
+      "alt": "Anéis de cebola crocantes",
+      "available": true
+    },
+    {
+      "id": "cola",
+      "categoryId": "bebidas",
+      "name": "Refrigerante",
+      "description": "Copo gelado, 350 ml.",
+      "price": 690,
+      "image": "images/cola.webp",
+      "alt": "Copo de refrigerante com gelo",
+      "available": true,
+      "groups": [
+        {
+          "id": "sabor",
+          "name": "Sabor",
+          "options": [
+            {
+              "id": "cola",
+              "name": "Cola",
+              "extra": 0
+            },
+            {
+              "id": "guarana",
+              "name": "Guaraná",
+              "extra": 0
+            }
+          ],
+          "min": 1,
+          "max": 1
+        }
+      ]
+    },
+    {
+      "id": "suco",
+      "categoryId": "bebidas",
+      "name": "Suco de Laranja",
+      "description": "Suco natural, 300 ml.",
+      "price": 990,
+      "image": "images/suco.webp",
+      "alt": "Suco de laranja no copo",
+      "available": true
+    },
+    {
+      "id": "brownie",
+      "categoryId": "sobremesas",
+      "name": "Brownie",
+      "description": "Chocolate intenso e casquinha crocante.",
+      "price": 1290,
+      "image": "images/brownie.webp",
+      "alt": "Brownie de chocolate",
+      "available": true
+    },
+    {
+      "id": "sundae",
+      "categoryId": "sobremesas",
+      "name": "Sundae da Casa",
+      "description": "Sorvete de baunilha com calda.",
+      "price": 1190,
+      "image": "images/sundae.webp",
+      "alt": "Sorvete de baunilha com calda",
+      "available": false
+    }
   ]
 }
