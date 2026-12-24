@@ -1,30 +1,26 @@
-# Banca Cardápio
+# Banca Cardápio · Premium 2.0
 
-Template estático de cardápio digital da Banca Criativa · Luciano F. Vital. Mesa da Rua e Quintal Café são marcas fictícias; valores e fotografias geradas para a demonstração.
+Template estático da Banca Criativa · Luciano F. Vital. **Chapa de Bairro (hamburgueria)** e **Fatia & Afeto (doceria)** são projetos conceito, com preços, horários e fotografias ilustrativos. Não representam estabelecimentos reais.
 
-## Rodar
-Node 20+; não é preciso instalar dependências para o catálogo, validação, teste unitário ou build.
-`npm run dev` → http://127.0.0.1:4173
-`npm test` · `npm run validate` · `npm run build`.
-O site estático também funciona por servidor HTTP em subdiretório. Não abrir via file://.
+## Rodar e testar
+Node 20+. Sem dependências em tempo de execução. Na raiz:
+- `npm run dev` → http://127.0.0.1:4173
+- `npm test` · `npm run validate` · `npm run build`
+- `/index.html` abre Chapa; `?demo=doceria` abre Fatia. `?demo=cafeteria` continua válido e abre Fatia. `?mesa=05` pré-seleciona consumo no local e o número da mesa (combine com `&mesa=05` para doceria).
 
-## Trocar estabelecimento
-Edite src/data/mesa-da-rua.json, a pasta images/ e tokens de theme. O segundo catálogo prova a mesma interface com ?demo=cafeteria. Para cliente real, ajuste settings.demo=false e settings.showOtherDemo=false, confira todos os textos, imagens, preços e variantes; configure business.whatsapp somente com telefone autorizado (DDI+DDD+número, apenas dígitos). O pedido é iniciado pelo visitante e confirmado pelo comércio. Não há checkout, backend ou envio automático.
+## Adaptar a um cliente
+Edite `src/data/mesa-da-rua.json` para o catálogo padrão ou `src/data/demo-cafeteria.json` para o segundo. Os nomes dos arquivos são legados e mantidos para compatibilidade. Consulte [personalização](docs/PERSONALIZACAO.md). Configure marca, imagens, categorias, produtos, grupos, caixa, horários e modalidades; preço em centavos. Carrinho é persistido por slug no navegador; endereço e nome não são armazenados. Em navegador com armazenamento bloqueado, o carrinho funciona em memória durante a sessão.
 
-## Demonstrações publicadas
-- [Mesa da Rua](https://lucianofvital.github.io/banca-cardapio/)
-- [Quintal Café](https://lucianofvital.github.io/banca-cardapio/?demo=cafeteria)
+Mantenha `settings.demo=true` durante aprovação. Para cliente real, somente com autorização, defina `settings.demo=false`, `settings.showOtherDemo=false`, `business.whatsapp` com DDI+DDD+número autorizado (apenas dígitos) e revise as informações. O usuário revisa a mensagem e abre o WhatsApp voluntariamente; pagamento, estoque, data e confirmação ficam com o estabelecimento. Taxa de entrega `null` significa "a combinar"; só configure número acordado com o cliente.
 
-## Publicar
-Em novo repositório do cliente: envie index.html, favicon.svg, src/, images/, fonts/ e .nojekyll à raiz de main. Settings > Pages > Deploy from a branch > main > /(root). Aguarde a publicação; confirme a URL HTTPS e navegue pelo cardápio. Não altere a URL após imprimir o QR.
-Para gerar o QR: `npm install` e `npm run qr -- https://URL-publica-verificada`. O script confere a resposta HTTP. Para produzir também a arte A6, use Python 3 com ReportLab (BSD) e Pillow (HPND): `python scripts/print-card.py https://URL-publica-verificada/ --confirmed-live`. A arte é gerada em vetor, sem logo sobre o QR. Validação independente e prova de câmera são necessárias antes de imprimir.
+## URLs previstas após publicação
+- Chapa: https://lucianofvital.github.io/banca-cardapio/
+- Fatia: https://lucianofvital.github.io/banca-cardapio/?demo=doceria
+- URL antiga `?demo=cafeteria` permanece funcional.
 
-## Checklist de onboarding
-- Nome, logo, cores, catálogo, preços em centavos, variantes/adicionais
-- Fotos autorizadas e textos alternativos
-- Dias/horários, formas de atendimento, WhatsApp autorizado, disponibilidade
-- Endereço e mapa somente com dados fornecidos
-- Aprovação e URL permanente; teste de leitura do QR, inclusive impresso
-- Não publicar dados fictícios como reais.
+## Publicar (somente após autorização)
+No repo do cliente: index.html, favicon.svg, src/, images/, fonts/ e .nojekyll na raiz; GitHub Pages branch main /(root). Para a Banca, publique primeiro banca-cardapio, valide as duas URLs, depois integre a página comercial. Não altere a URL após imprimir QR.
 
-Veja docs/ para briefing, pesquisa, personalização e testes. A seleção de vários itens é uma extensão futura, priorizou-se consulta direta por item.
+Geração de QR: `npm install`, `npm run qr -- https://URL-publica-verificada`. O script confere HTTPS/HTTP. Para prova A6, `python scripts/print-card.py https://URL-publica-verificada/ --confirmed-live`. O layout impresso existente é de estudo anterior; adapte marca, não reutilize arte antiga como se fosse do cliente. Faça teste físico antes de imprimir.
+
+Veja [referências](docs/REFERENCIAS.md) e [testes](docs/TESTES.md). Não há backend, pagamento, rastreamento, confirmação automática ou estoque em tempo real.

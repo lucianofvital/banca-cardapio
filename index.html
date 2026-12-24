@@ -1,39 +1,34 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#1d1c19">
-  <meta name="description" content="Cardápio digital interativo. Escolha seu lanche e consulte o atendimento.">
-  <title>Cardápio digital</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./src/styles.css?v=1.0.2">
-  <script type="module" src="./src/main.js?v=1.0.2"></script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#21201B"><meta name="description" content="Cardápio interativo: personalize produtos, monte seu pedido e revise a mensagem.">
+<title>Cardápio digital · Banca Criativa</title><link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./src/styles.css?v=2.0.0"><script type="module" src="./src/main.js?v=2.0.0"></script>
 </head>
 <body>
-  <a class="skip" href="#catalog">Pular para o cardápio</a>
-  <header class="brand-header" id="brand">
-    <div class="container brand-inner">
-      <div><p class="eyebrow" id="business-type"></p><h1 id="brand-name">Cardápio</h1><p id="tagline"></p></div>
-      <div class="brand-aside"><div id="hours"></div><button type="button" class="header-button" id="contact">Atendimento <span aria-hidden="true">↗</span></button></div>
-    </div>
-    <div class="demo-strip" id="demo-strip" hidden><div class="container">Projeto conceito · marca fictícia <span>Preços ilustrativos</span></div></div>
-  </header>
-  <div class="toolbar">
-    <div class="container tools-inner">
-      <nav aria-label="Categorias do cardápio" id="categories"></nav>
-      <div class="search"><label class="sr" for="search">Buscar no cardápio</label><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar no cardápio" autocomplete="off"></div>
-    </div>
+<a class="skip" href="#catalog">Pular para o cardápio</a>
+<header class="site-header"><div class="shell nav-header"><a class="brand" href="#top"><img id="brand-logo" width="48" height="48" alt=""><span><strong id="brand-name">Cardápio digital</strong><small id="business-type"></small></span></a><span class="header-hours" id="hours"></span><button type="button" class="subtle" id="contact">Atendimento</button></div></header>
+<div id="demo-strip" class="demo-strip" hidden><div class="shell"><strong>Projeto conceito · marca fictícia</strong><span>Preços ilustrativos</span></div></div>
+<main class="shell" id="top">
+ <noscript><p class="notice">Ative JavaScript para personalizar produtos e montar o pedido. <a href="https://www.lucianofvital.com.br/bancacriativa/">Voltar à Banca Criativa</a></p></noscript>
+ <div id="load-error" class="notice" hidden></div>
+ <section class="hero" id="hero" hidden><div class="hero-copy"><p class="eyebrow" id="hero-kicker"></p><h1 id="hero-title"></h1><p id="tagline"></p><button type="button" id="hero-action" class="primary"></button></div><div class="hero-visual" id="hero-visual"></div><span class="hero-stamp" id="hero-stamp" aria-hidden="true"></span></section>
+ <div class="shop" id="shop" hidden>
+  <div class="shop-menu">
+   <section class="toolbar" aria-label="Encontrar produtos">
+    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio" autocomplete="off"></label>
+    <nav id="categories" aria-label="Categorias do cardápio"></nav>
+   </section>
+   <section id="featured-section" class="featured"><div class="section-heading"><div><h2 id="featured-title">Queridinhos</h2></div><button type="button" id="see-all" class="text-button">Ver tudo ↓</button></div><div id="featured" class="featured-list"></div></section>
+   <section id="catalog" tabindex="-1" aria-labelledby="category-name"><div class="section-heading"><div><p class="eyebrow">Cardápio</p><h2 id="category-name"></h2></div><small id="count" aria-live="polite"></small></div><div id="items" class="items"></div><div id="empty" hidden class="notice"><p>Nenhum produto encontrado.</p><button class="secondary" id="clear-search">Limpar busca</button></div></section>
   </div>
-  <main id="catalog" class="container catalog" tabindex="-1">
-    <div class="section-head"><div><p class="eyebrow">Cardápio</p><h2 id="category-name">Carregando…</h2></div><p id="count" aria-live="polite"></p></div>
-    <div id="items" class="items"></div>
-    <div id="empty" hidden><p>Nenhum item encontrado.</p><button class="secondary" id="clear-search">Limpar busca</button></div>
-    <noscript>Este cardápio precisa de JavaScript para exibir os itens.</noscript>
-    <div class="order-note"><strong>Como pedir?</strong><p>Escolha seu item e consulte o atendimento. O pedido só será confirmado pelo estabelecimento.</p></div>
-  </main>
-  <footer class="container footer"><div><strong id="footer-brand"></strong><p id="credit"></p></div><button id="share" type="button" class="secondary">Compartilhar link</button><a id="other-demo" hidden>Ver outro catálogo de teste ↗</a></footer>
-  <dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-content" id="sheet-content"></div></dialog>
-  <p class="toast" id="toast" role="status" hidden></p>
+  <aside id="desktop-cart" class="desktop-cart" aria-labelledby="aside-title"><div class="cart-heading"><span class="cart-icon" aria-hidden="true">▤</span><h2 id="aside-title">Teu pedido</h2></div><div id="cart-aside-items"></div><div id="aside-summary"></div><button type="button" class="primary" id="aside-open">Ver pedido completo</button></aside>
+ </div>
+</main>
+<footer class="shell site-footer"><div><strong id="footer-brand"></strong><p id="credit"></p></div><div class="footer-links"><button type="button" id="share" class="text-button">Compartilhar cardápio ↗</button><a id="other-demo" hidden></a><a href="https://www.lucianofvital.com.br/bancacriativa/#exemplo" id="banca-return">Conhecer a Banca Criativa ↗</a></div></footer>
+<div id="mobile-cart" class="mobile-cart" hidden><button type="button" id="cart-open" class="cart-bar primary"><span class="cart-count" id="cart-count">0</span><span>Meu pedido</span><strong id="cart-total">R$ 0,00</strong><span aria-hidden="true">→</span></button></div>
+<dialog id="sheet" aria-labelledby="sheet-title"><div class="sheet-wrap"><header class="sheet-header"><div><p id="sheet-kicker" class="eyebrow"></p><h2 id="sheet-title"></h2></div><button type="button" class="close" id="sheet-close" aria-label="Fechar painel">×</button></header><div id="sheet-body" class="sheet-body"></div><footer id="sheet-footer" class="sheet-footer"></footer></div></dialog>
+<div id="toast" class="toast" aria-live="polite" role="status"></div>
 </body>
 </html>
